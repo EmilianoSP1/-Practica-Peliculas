@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recomendador de peliculas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #ffd6f7;
+            color: #1b1b1b;
+            margin: 20px;
+        }
+
+        h1 {
+            color: #7a007a;
+        }
+
+        button {
+            background: #d600a9;
+            color: white;
+            border: 0;
+            padding: 12px 25px;
+            margin: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #8a008a;
+        }
+
+        input {
+            padding: 8px;
+            font-size: 16px;
+            width: 80px;
+        }
+
+        #resultado {
+            margin-top: 25px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Recomendador de peliculas de Emiliano</h1>
+
+    <h2>--- Menu ---</h2>
+
+    <p>
+        Ingresa tu edad y selecciona el genero que mas te guste.
+        Te recomendaremos una pelicula.
+    </p>
+
+    <label for="edad">Edad:</label>
+    <input type="number" id="edad" value="18">
+
+    <br><br>
+
+    <button onclick="recomendar('Drama')">Drama</button>
+    <button onclick="recomendar('Comedia')">Comedia</button>
+    <button onclick="recomendar('Musical')">Musical</button>
+    <button onclick="recomendar('Crimen')">Crimen</button>
+
+    <h2>Nuestra recomendacion:</h2>
+    <div id="resultado">Selecciona un genero</div>
+
+    <script>
+        const peliculas = [
+            { genero: "Drama", edad: 0, titulo: "Intensamente" },
+            { genero: "Drama", edad: 13, titulo: "En busca de la felicidad" },
+            { genero: "Comedia", edad: 0, titulo: "Mi villano favorito" },
+            { genero: "Comedia", edad: 13, titulo: "Son como ninos" },
+            { genero: "Musical", edad: 0, titulo: "Coco" },
+            { genero: "Musical", edad: 13, titulo: "La La Land" },
+            { genero: "Crimen", edad: 13, titulo: "Sherlock Holmes" },
+            { genero: "Crimen", edad: 18, titulo: "El Padrino" }
+        ];
+
+        function recomendar(genero) {
+            const edad = Number(document.getElementById("edad").value);
+            const resultado = document.getElementById("resultado");
+
+            if (edad <= 0) {
+                resultado.textContent = "Escribe una edad valida";
+                return;
+            }
+
+            const opciones = peliculas.filter(function(pelicula) {
+                return pelicula.genero === genero && edad >= pelicula.edad;
+            });
+
+            if (opciones.length === 0) {
+                resultado.textContent = "No hay pelicula para esa edad";
+            } else {
+                resultado.textContent = opciones[opciones.length - 1].titulo;
+            }
+        }
+    </script>
+</body>
+</html>
